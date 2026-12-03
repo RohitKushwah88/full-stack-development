@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Facility Health Tracker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <h4>🏫 SFHT</h4>
+            <small>School Health Tracker</small>
+        </div>
+
+        <ul class="nav-links">
+
+            <li class="active" onclick="showPage('dashboard', this)">
+                <span>▦</span> Dashboard
+            </li>
+
+            <li onclick="showPage('schools', this)">
+                <span>🏫</span> Schools
+            </li>
+
+            <li onclick="showPage('facilities', this)">
+                <span>🏢</span> Facilities
+            </li>
+
+            <li onclick="showPage('inspections', this)">
+                <span>📋</span> Inspections
+            </li>
+
+            <li onclick="showPage('reports', this)">
+                <span>📊</span> Reports
+            </li>
+
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>School Monitoring System</p>
+            <small>Version 1.0</small>
+        </div>
+
+    </div>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h5 id="pageTitle">Dashboard</h5>
+                <small>School Facility Monitoring System</small>
+            </div>
+
+            <div class="admin">
+                <div class="admin-icon">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Panel</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page">
+
+            <div class="welcome-box">
+
+                <div>
+                    <h2>Welcome to School Facility Health Tracker</h2>
+                    <p>Monitor school infrastructure and improve facility conditions.</p>
+                </div>
+
+                <span>🏫</span>
+
+            </div>
+
+
+            <div class="row g-3 mt-3">
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">🏫</div>
+                        <p>Total Schools</p>
+                        <h2 id="totalSchools">0</h2>
+                        <small>Registered Schools</small>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon green">🏢</div>
+                        <p>Total Facilities</p>
+                        <h2 id="totalFacilities">0</h2>
+                        <small>Monitored Facilities</small>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon orange">📋</div>
+                        <p>Total Inspections</p>
+                        <h2 id="totalInspections">0</h2>
+                        <small>Completed Inspections</small>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon purple">⭐</div>
+                        <p>Average Health</p>
+                        <h2 id="averageHealth">0%</h2>
+                        <small>Overall Health Score</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="row g-3 mt-2">
+
+                <div class="col-lg-7">
+
+                    <div class="content-card">
+
+                        <div class="card-heading">
+                            <h5>Recent Inspections</h5>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="table">
+
+                                <thead>
+                                    <tr>
+                                        <th>School</th>
+                                        <th>Facility</th>
+                                        <th>Condition</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="recentInspections">
+                                    <tr>
+                                        <td colspan="4" class="text-center">
+                                            No inspection records found.
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-5">
+
+                    <div class="content-card">
+
+                        <div class="card-heading">
+                            <h5>Facility Overview</h5>
+                        </div>
+
+                        <div id="facilityOverview">
+                            <p class="text-muted">No facility data available.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCHOOLS -->
+
+        <section id="schools" class="page d-none">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>School Management</h3>
+                    <p>Manage registered schools.</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="toggleForm('schoolForm')">
+                    + Add School
+                </button>
+
+            </div>
+
+
+            <div id="schoolForm" class="content-card d-none">
+
+                <h5>Add New School</h5>
+
+                <form id="addSchoolForm">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label>School Name</label>
+                            <input type="text" id="schoolName" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>School Code</label>
+                            <input type="text" id="schoolCode" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Location</label>
+                            <input type="text" id="schoolLocation" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>School Type</label>
+                            <select id="schoolType" class="form-select">
+                                <option>Government</option>
+                                <option>Private</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-primary mt-3">Save School</button>
+
+                    <button type="button" class="btn btn-secondary mt-3"
+                        onclick="toggleForm('schoolForm')">
+                        Cancel
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card mt-3">
+
+                <h5>Registered Schools</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table">
+
+                        <thead>
+                            <tr>
+                                <th>School Name</th>
+                                <th>School Code</th>
+                                <th>Location</th>
+                                <th>Type</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="schoolTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FACILITIES -->
+
+        <section id="facilities" class="page d-none">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Facility Management</h3>
+                    <p>Manage school infrastructure.</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="toggleForm('facilityForm')">
+                    + Add Facility
+                </button>
+
+            </div>
+
+
+            <div id="facilityForm" class="content-card d-none">
+
+                <h5>Add New Facility</h5>
+
+                <form id="addFacilityForm">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label>Select School</label>
+                            <select id="facilitySchool" class="form-select" required></select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Facility Name</label>
+                            <select id="facilityName" class="form-select">
+                                <option>Classroom</option>
+                                <option>Toilet</option>
+                                <option>Drinking Water</option>
+                                <option>Electricity</option>
+                                <option>Computer Lab</option>
+                                <option>Library</option>
+                                <option>Playground</option>
+                                <option>Furniture</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Quantity</label>
+                            <input type="number" id="facilityQuantity" class="form-control"
+                                min="1" required>
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-primary mt-3">Save Facility</button>
+
+                    <button type="button" class="btn btn-secondary mt-3"
+                        onclick="toggleForm('facilityForm')">
+                        Cancel
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card mt-3">
+
+                <h5>School Facilities</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table">
+
+                        <thead>
+                            <tr>
+                                <th>School</th>
+                                <th>Facility</th>
+                                <th>Quantity</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="facilityTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INSPECTIONS -->
+
+        <section id="inspections" class="page d-none">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Facility Inspection</h3>
+                    <p>Record the condition of school facilities.</p>
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h5>New Inspection</h5>
+
+                <form id="inspectionForm">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label>Select School</label>
+                            <select id="inspectionSchool" class="form-select" required></select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Select Facility</label>
+                            <select id="inspectionFacility" class="form-select" required></select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Facility Condition</label>
+                            <select id="condition" class="form-select" required>
+                                <option value="">Select Condition</option>
+                                <option value="Good">Good</option>
+                                <option value="Average">Average</option>
+                                <option value="Poor">Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Inspection Date</label>
+                            <input type="date" id="inspectionDate" class="form-control"
+                                required>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label>Problem Description</label>
+                            <textarea id="problem" class="form-control"
+                                placeholder="Describe the facility condition..."></textarea>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label>Upload Inspection Photo</label>
+                            <input type="file" id="inspectionPhoto" class="form-control"
+                                accept="image/*">
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-primary mt-3">Submit Inspection</button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card mt-3">
+
+                <h5>Inspection History</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table">
+
+                        <thead>
+                            <tr>
+                                <th>School</th>
+                                <th>Facility</th>
+                                <th>Condition</th>
+                                <th>Health Score</th>
+                                <th>Date</th>
+                                <th>Photo</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inspectionTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+
+        <section id="reports" class="page d-none">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Reports & Analytics</h3>
+                    <p>View school facility health reports.</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="window.print()">
+                    Print Report
+                </button>
+
+            </div>
+
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <p>Good Facilities</p>
+                        <h2 id="goodCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <p>Average Facilities</p>
+                        <h2 id="averageCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <p>Poor Facilities</p>
+                        <h2 id="poorCount">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="content-card mt-3">
+
+                <h5>Detailed Inspection Report</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table">
+
+                        <thead>
+                            <tr>
+                                <th>School</th>
+                                <th>Facility</th>
+                                <th>Condition</th>
+                                <th>Score</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
