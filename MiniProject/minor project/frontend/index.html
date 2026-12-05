@@ -1,416 +1,350 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>School Facility Health Tracker</title>
+    <title>SchoolCare | School Facility Health Tracker</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="sidebar">
+<div class="app-container">
 
-        <div class="logo">
-            <h4>🏫 SFHT</h4>
-            <small>School Health Tracker</small>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-hospital"></i>
+            </div>
+            <div>
+                <h4>SchoolCare</h4>
+                <small>Facility Health Tracker</small>
+            </div>
         </div>
 
-        <ul class="nav-links">
+        <div class="sidebar-label">MENU</div>
 
-            <li class="active" onclick="showPage('dashboard', this)">
-                <span>▦</span> Dashboard
-            </li>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">
+                <i class="bi bi-grid"></i> Dashboard
+            </a>
 
-            <li onclick="showPage('schools', this)">
-                <span>🏫</span> Schools
-            </li>
+            <a href="#schools" class="nav-link">
+                <i class="bi bi-building"></i> School Directory
+            </a>
 
-            <li onclick="showPage('facilities', this)">
-                <span>🏢</span> Facilities
-            </li>
+            <a href="#colleges" class="nav-link">
+                <i class="bi bi-mortarboard"></i> College Directory
+            </a>
 
-            <li onclick="showPage('inspections', this)">
-                <span>📋</span> Inspections
-            </li>
+            <a href="#inspections" class="nav-link">
+                <i class="bi bi-clipboard-check"></i> Inspections
+            </a>
 
-            <li onclick="showPage('reports', this)">
-                <span>📊</span> Reports
-            </li>
+            <a href="#feedback" class="nav-link">
+                <i class="bi bi-chat-left-text"></i> Feedback
+            </a>
+        </nav>
 
-        </ul>
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i class="bi bi-question-circle"></i>
+                <h6>Need Help?</h6>
+                <p>Have questions about SchoolCare?</p>
+                <button onclick="showToast('Contact support for assistance')">
+                    Contact Support
+                </button>
+            </div>
 
-        <div class="sidebar-footer">
-            <p>School Monitoring System</p>
-            <small>Version 1.0</small>
+            <p class="copyright">© 2026 SchoolCare</p>
         </div>
-
-    </div>
-
+    </aside>
 
     <main class="main-content">
 
         <header class="topbar">
+            <button class="menu-btn" onclick="toggleSidebar()">
+                <i class="bi bi-list"></i>
+            </button>
 
             <div>
-                <h5 id="pageTitle">Dashboard</h5>
-                <small>School Facility Monitoring System</small>
+                <h5>School Facility Health Tracker</h5>
+                <p id="currentDate"></p>
             </div>
 
-            <div class="admin">
-                <div class="admin-icon">A</div>
-                <div>
-                    <strong>Administrator</strong>
-                    <small>Admin Panel</small>
-                </div>
-            </div>
+            <div class="topbar-actions">
+                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#authModal" onclick="setAuthMode('login')">
+                    Log In
+                </button>
 
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#authModal" onclick="setAuthMode('signup')">
+                    Sign Up
+                </button>
+            </div>
         </header>
 
+        <!-- Dashboard -->
+        <section id="dashboard" class="page-section">
 
-        <!-- DASHBOARD -->
-
-        <section id="dashboard" class="page">
-
-            <div class="welcome-box">
-
+            <div class="welcome-banner">
                 <div>
-                    <h2>Welcome to School Facility Health Tracker</h2>
-                    <p>Monitor school infrastructure and improve facility conditions.</p>
+                    <span class="welcome-tag">WELCOME TO SCHOOLCARE</span>
+                    <h2>Monitor. Improve. Transform.</h2>
+                    <p>Track school facilities and help create better learning environments.</p>
+                    <a href="#inspections" class="btn btn-light mt-3">
+                        Start Inspection <i class="bi bi-arrow-right"></i>
+                    </a>
                 </div>
 
-                <span>🏫</span>
-
+                <div class="banner-icon">
+                    <i class="bi bi-buildings"></i>
+                </div>
             </div>
 
+            <div class="section-heading">
+                <div>
+                    <h4>Dashboard Overview</h4>
+                    <p>Here is your facility monitoring summary.</p>
+                </div>
+            </div>
 
-            <div class="row g-3 mt-3">
+            <div class="row g-3 mb-4">
 
                 <div class="col-md-6 col-xl-3">
                     <div class="stat-card">
-                        <div class="stat-icon blue">🏫</div>
+                        <div class="stat-icon purple">
+                            <i class="bi bi-building"></i>
+                        </div>
                         <p>Total Schools</p>
-                        <h2 id="totalSchools">0</h2>
-                        <small>Registered Schools</small>
+                        <h3 id="totalSchools">4</h3>
+                        <small>Available in directory</small>
                     </div>
                 </div>
 
                 <div class="col-md-6 col-xl-3">
                     <div class="stat-card">
-                        <div class="stat-icon green">🏢</div>
-                        <p>Total Facilities</p>
-                        <h2 id="totalFacilities">0</h2>
-                        <small>Monitored Facilities</small>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-xl-3">
-                    <div class="stat-card">
-                        <div class="stat-icon orange">📋</div>
+                        <div class="stat-icon blue">
+                            <i class="bi bi-clipboard-check"></i>
+                        </div>
                         <p>Total Inspections</p>
-                        <h2 id="totalInspections">0</h2>
-                        <small>Completed Inspections</small>
+                        <h3 id="totalInspections">0</h3>
+                        <small>Recorded inspections</small>
                     </div>
                 </div>
 
                 <div class="col-md-6 col-xl-3">
                     <div class="stat-card">
-                        <div class="stat-icon purple">⭐</div>
-                        <p>Average Health</p>
-                        <h2 id="averageHealth">0%</h2>
-                        <small>Overall Health Score</small>
+                        <div class="stat-icon green">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <p>Good Facilities</p>
+                        <h3 id="goodFacilities">0</h3>
+                        <small>Marked as good</small>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="bi bi-exclamation-circle"></i>
+                        </div>
+                        <p>Need Improvement</p>
+                        <h3 id="poorFacilities">0</h3>
+                        <small>Average or poor condition</small>
                     </div>
                 </div>
 
             </div>
 
+            <div class="row g-3">
 
-            <div class="row g-3 mt-2">
-
-                <div class="col-lg-7">
-
+                <div class="col-lg-8">
                     <div class="content-card">
-
                         <div class="card-heading">
-                            <h5>Recent Inspections</h5>
+                            <div>
+                                <h5>Recent Inspections</h5>
+                                <p>Latest facility inspection records</p>
+                            </div>
+                            <a href="#inspections">View All</a>
                         </div>
 
                         <div class="table-responsive">
-
-                            <table class="table">
-
+                            <table class="table align-middle">
                                 <thead>
                                     <tr>
                                         <th>School</th>
                                         <th>Facility</th>
-                                        <th>Condition</th>
                                         <th>Date</th>
+                                        <th>Status</th>
                                     </tr>
                                 </thead>
-
                                 <tbody id="recentInspections">
                                     <tr>
-                                        <td colspan="4" class="text-center">
-                                            No inspection records found.
+                                        <td colspan="4" class="text-center py-4">
+                                            No inspections recorded yet.
                                         </td>
                                     </tr>
                                 </tbody>
-
                             </table>
-
                         </div>
-
                     </div>
-
                 </div>
 
+                <div class="col-lg-4">
+                    <div class="content-card quick-card">
+                        <h5>Quick Actions</h5>
+                        <p>Choose what you want to do.</p>
 
-                <div class="col-lg-5">
+                        <a href="#schools" class="quick-action">
+                            <span><i class="bi bi-search"></i></span>
+                            <div>
+                                <h6>Find a School</h6>
+                                <small>Search school information</small>
+                            </div>
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
 
-                    <div class="content-card">
+                        <a href="#inspections" class="quick-action">
+                            <span><i class="bi bi-clipboard-plus"></i></span>
+                            <div>
+                                <h6>New Inspection</h6>
+                                <small>Record facility condition</small>
+                            </div>
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
 
-                        <div class="card-heading">
-                            <h5>Facility Overview</h5>
-                        </div>
-
-                        <div id="facilityOverview">
-                            <p class="text-muted">No facility data available.</p>
-                        </div>
-
+                        <a href="#feedback" class="quick-action">
+                            <span><i class="bi bi-chat-dots"></i></span>
+                            <div>
+                                <h6>Give Feedback</h6>
+                                <small>Share your suggestions</small>
+                            </div>
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
                     </div>
-
                 </div>
 
             </div>
-
         </section>
 
-
-        <!-- SCHOOLS -->
-
-        <section id="schools" class="page d-none">
+        <!-- School Directory -->
+        <section id="schools" class="page-section">
 
             <div class="section-heading">
-
                 <div>
-                    <h3>School Management</h3>
-                    <p>Manage registered schools.</p>
+                    <h4>School Directory</h4>
+                    <p>Search and explore school information.</p>
                 </div>
-
-                <button class="btn btn-primary" onclick="toggleForm('schoolForm')">
-                    + Add School
-                </button>
-
             </div>
-
-
-            <div id="schoolForm" class="content-card d-none">
-
-                <h5>Add New School</h5>
-
-                <form id="addSchoolForm">
-
-                    <div class="row g-3">
-
-                        <div class="col-md-6">
-                            <label>School Name</label>
-                            <input type="text" id="schoolName" class="form-control" required>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label>School Code</label>
-                            <input type="text" id="schoolCode" class="form-control" required>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label>Location</label>
-                            <input type="text" id="schoolLocation" class="form-control" required>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label>School Type</label>
-                            <select id="schoolType" class="form-select">
-                                <option>Government</option>
-                                <option>Private</option>
-                            </select>
-                        </div>
-
-                    </div>
-
-                    <button class="btn btn-primary mt-3">Save School</button>
-
-                    <button type="button" class="btn btn-secondary mt-3"
-                        onclick="toggleForm('schoolForm')">
-                        Cancel
-                    </button>
-
-                </form>
-
-            </div>
-
-
-            <div class="content-card mt-3">
-
-                <h5>Registered Schools</h5>
-
-                <div class="table-responsive">
-
-                    <table class="table">
-
-                        <thead>
-                            <tr>
-                                <th>School Name</th>
-                                <th>School Code</th>
-                                <th>Location</th>
-                                <th>Type</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="schoolTable"></tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- FACILITIES -->
-
-        <section id="facilities" class="page d-none">
-
-            <div class="section-heading">
-
-                <div>
-                    <h3>Facility Management</h3>
-                    <p>Manage school infrastructure.</p>
-                </div>
-
-                <button class="btn btn-primary" onclick="toggleForm('facilityForm')">
-                    + Add Facility
-                </button>
-
-            </div>
-
-
-            <div id="facilityForm" class="content-card d-none">
-
-                <h5>Add New Facility</h5>
-
-                <form id="addFacilityForm">
-
-                    <div class="row g-3">
-
-                        <div class="col-md-6">
-                            <label>Select School</label>
-                            <select id="facilitySchool" class="form-select" required></select>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label>Facility Name</label>
-                            <select id="facilityName" class="form-select">
-                                <option>Classroom</option>
-                                <option>Toilet</option>
-                                <option>Drinking Water</option>
-                                <option>Electricity</option>
-                                <option>Computer Lab</option>
-                                <option>Library</option>
-                                <option>Playground</option>
-                                <option>Furniture</option>
-                            </select>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label>Quantity</label>
-                            <input type="number" id="facilityQuantity" class="form-control"
-                                min="1" required>
-                        </div>
-
-                    </div>
-
-                    <button class="btn btn-primary mt-3">Save Facility</button>
-
-                    <button type="button" class="btn btn-secondary mt-3"
-                        onclick="toggleForm('facilityForm')">
-                        Cancel
-                    </button>
-
-                </form>
-
-            </div>
-
-
-            <div class="content-card mt-3">
-
-                <h5>School Facilities</h5>
-
-                <div class="table-responsive">
-
-                    <table class="table">
-
-                        <thead>
-                            <tr>
-                                <th>School</th>
-                                <th>Facility</th>
-                                <th>Quantity</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="facilityTable"></tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- INSPECTIONS -->
-
-        <section id="inspections" class="page d-none">
-
-            <div class="section-heading">
-
-                <div>
-                    <h3>Facility Inspection</h3>
-                    <p>Record the condition of school facilities.</p>
-                </div>
-
-            </div>
-
 
             <div class="content-card">
 
-                <h5>New Inspection</h5>
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="schoolSearch" placeholder="Search school name...">
+                    <button class="btn btn-primary" onclick="searchSchools()">Search</button>
+                </div>
+
+                <div id="schoolResults" class="row g-3 mt-3">
+                    <div class="col-12">
+                        <p class="text-muted">Search for a school to see available information.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- College Directory -->
+        <section id="colleges" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <h4>College Directory</h4>
+                    <p>Explore colleges and their official rankings.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    College ranking information should be verified through official NIRF publications.
+                </div>
+
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="collegeSearch" placeholder="Search college name...">
+                    <button class="btn btn-primary" onclick="searchColleges()">Search</button>
+                </div>
+
+                <div id="collegeResults" class="row g-3 mt-3">
+                    <div class="col-12">
+                        <p class="text-muted">Enter a college name to search.</p>
+                    </div>
+                </div>
+
+                <a href="https://www.nirfindia.org/" target="_blank" class="btn btn-outline-primary mt-3">
+                    Visit Official NIRF Website <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Inspections -->
+        <section id="inspections" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <h4>Facility Inspections</h4>
+                    <p>Record and monitor school facility conditions.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <h5 class="mb-4">Add New Inspection</h5>
 
                 <form id="inspectionForm">
 
                     <div class="row g-3">
 
                         <div class="col-md-6">
-                            <label>Select School</label>
-                            <select id="inspectionSchool" class="form-select" required></select>
+                            <label class="form-label">School Name</label>
+                            <input type="text" class="form-control" id="inspectionSchool" placeholder="Enter school name" required>
                         </div>
 
                         <div class="col-md-6">
-                            <label>Select Facility</label>
-                            <select id="inspectionFacility" class="form-select" required></select>
+                            <label class="form-label">Inspection Date</label>
+                            <input type="date" class="form-control" id="inspectionDate" required>
                         </div>
 
                         <div class="col-md-6">
-                            <label>Facility Condition</label>
-                            <select id="condition" class="form-select" required>
+                            <label class="form-label">Inspector Name</label>
+                            <input type="text" class="form-control" id="inspectorName" placeholder="Enter inspector name" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Facility Name</label>
+                            <select class="form-select" id="facilityName" required>
+                                <option value="">Select Facility</option>
+                                <option>Drinking Water</option>
+                                <option>Classrooms</option>
+                                <option>Toilets</option>
+                                <option>Library</option>
+                                <option>Playground</option>
+                                <option>Electricity</option>
+                                <option>Computer Lab</option>
+                                <option>Boundary Wall</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Facility Condition</label>
+                            <select class="form-select" id="facilityCondition" required>
                                 <option value="">Select Condition</option>
                                 <option value="Good">Good</option>
                                 <option value="Average">Average</option>
@@ -419,141 +353,168 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label>Inspection Date</label>
-                            <input type="date" id="inspectionDate" class="form-control"
-                                required>
+                            <label class="form-label">Inspection Notes</label>
+                            <input type="text" class="form-control" id="inspectionNotes" placeholder="Enter observations">
                         </div>
 
-                        <div class="col-md-12">
-                            <label>Problem Description</label>
-                            <textarea id="problem" class="form-control"
-                                placeholder="Describe the facility condition..."></textarea>
-                        </div>
-
-                        <div class="col-md-12">
-                            <label>Upload Inspection Photo</label>
-                            <input type="file" id="inspectionPhoto" class="form-control"
-                                accept="image/*">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-plus-circle"></i> Submit Inspection
+                            </button>
                         </div>
 
                     </div>
 
-                    <button class="btn btn-primary mt-3">Submit Inspection</button>
-
                 </form>
-
             </div>
 
-
-            <div class="content-card mt-3">
-
-                <h5>Inspection History</h5>
+            <div class="content-card mt-4">
+                <div class="card-heading">
+                    <div>
+                        <h5>Inspection History</h5>
+                        <p>Previously recorded inspections</p>
+                    </div>
+                </div>
 
                 <div class="table-responsive">
-
-                    <table class="table">
-
+                    <table class="table align-middle">
                         <thead>
                             <tr>
                                 <th>School</th>
                                 <th>Facility</th>
-                                <th>Condition</th>
-                                <th>Health Score</th>
+                                <th>Inspector</th>
                                 <th>Date</th>
-                                <th>Photo</th>
+                                <th>Condition</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
-
-                        <tbody id="inspectionTable"></tbody>
-
+                        <tbody id="inspectionHistory">
+                            <tr>
+                                <td colspan="6" class="text-center py-4">No inspection history found.</td>
+                            </tr>
+                        </tbody>
                     </table>
-
                 </div>
-
             </div>
 
         </section>
 
-
-        <!-- REPORTS -->
-
-        <section id="reports" class="page d-none">
+        <!-- Feedback -->
+        <section id="feedback" class="page-section">
 
             <div class="section-heading">
-
                 <div>
-                    <h3>Reports & Analytics</h3>
-                    <p>View school facility health reports.</p>
+                    <h4>Feedback & Suggestions</h4>
+                    <p>Help us improve the SchoolCare platform.</p>
                 </div>
-
-                <button class="btn btn-primary" onclick="window.print()">
-                    Print Report
-                </button>
-
             </div>
 
+            <div class="content-card feedback-card">
 
-            <div class="row g-3">
+                <div class="feedback-icon">
+                    <i class="bi bi-chat-square-heart"></i>
+                </div>
 
-                <div class="col-md-4">
-                    <div class="stat-card">
-                        <p>Good Facilities</p>
-                        <h2 id="goodCount">0</h2>
+                <h5>Share Your Feedback</h5>
+                <p>Your suggestions help improve school facilities.</p>
+
+                <form id="feedbackForm">
+
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" id="feedbackName" class="form-control" placeholder="Enter your name" required>
                     </div>
-                </div>
 
-                <div class="col-md-4">
-                    <div class="stat-card">
-                        <p>Average Facilities</p>
-                        <h2 id="averageCount">0</h2>
+                    <div class="mb-3">
+                        <label class="form-label">Feedback Category</label>
+                        <select id="feedbackCategory" class="form-select" required>
+                            <option value="">Select Category</option>
+                            <option>Website Experience</option>
+                            <option>School Facilities</option>
+                            <option>Inspection System</option>
+                            <option>Suggestion</option>
+                            <option>Other</option>
+                        </select>
                     </div>
-                </div>
 
-                <div class="col-md-4">
-                    <div class="stat-card">
-                        <p>Poor Facilities</p>
-                        <h2 id="poorCount">0</h2>
+                    <div class="mb-3">
+                        <label class="form-label">Your Message</label>
+                        <textarea id="feedbackMessage" class="form-control" rows="4" placeholder="Write your feedback..." required></textarea>
                     </div>
-                </div>
 
-            </div>
+                    <button type="submit" class="btn btn-primary">
+                        Submit Feedback
+                    </button>
 
-
-            <div class="content-card mt-3">
-
-                <h5>Detailed Inspection Report</h5>
-
-                <div class="table-responsive">
-
-                    <table class="table">
-
-                        <thead>
-                            <tr>
-                                <th>School</th>
-                                <th>Facility</th>
-                                <th>Condition</th>
-                                <th>Score</th>
-                                <th>Description</th>
-                                <th>Date</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="reportTable"></tbody>
-
-                    </table>
-
-                </div>
-
+                </form>
             </div>
 
         </section>
 
     </main>
+</div>
 
+<!-- Login and Signup Modal -->
+<div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content auth-modal">
 
-    <script src="script.js"></script>
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="authTitle">Welcome Back</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form id="authForm">
+
+                    <div class="mb-3" id="authNameField" style="display:none;">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="authName" class="form-control" placeholder="Enter your name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="authEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="authPassword" class="form-control" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100" id="authSubmit">
+                        Log In
+                    </button>
+
+                </form>
+
+                <div class="text-center my-3">
+                    <span class="text-muted">OR</span>
+                </div>
+
+                <button class="btn btn-outline-dark w-100" onclick="googleLogin()">
+                    <i class="bi bi-google"></i> Continue with Google
+                </button>
+
+                <p class="text-center mt-3 mb-0">
+                    <small id="authSwitchText">Don't have an account?</small>
+                    <button class="switch-btn" id="authSwitch" onclick="switchAuthMode()">Sign Up</button>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast">
+        <div class="toast-body" id="toastMessage"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
 
 </body>
-
 </html>
