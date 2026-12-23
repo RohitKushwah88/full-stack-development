@@ -1,25 +1,31 @@
 *{
   margin: 0px;
   padding: 0px;
+  /* color: white; */
 }
 
 
 html body{
   height:100%;
   width: 100%;
+  /* background-color: white; */
 }
 
 
 .parents{
-  height: 100vh;
+  /* height: 100vh; */
+  min-height: 100vh;
   width: 100%;
   background-color: black;
   padding: 30px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
 
 }
 .card{
-  height: 400px;
-  width: 300px;
+  height: 330px;
+  width: 280px;
   background-color: #fff;
   border-radius: 30px;
   padding: 30px;
@@ -32,12 +38,13 @@ html body{
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom:  35px;
 
 
 }
 .top img{
-  height: 32px;
-  width: 32px;
+  height: 42px;
+  width: 42px;
   border-radius: 50%;
   border: 1px solid #dadada;
   padding: 2px;
@@ -55,9 +62,7 @@ html body{
 
   
 }
-.center{
-  background-color: red;
-}
+
 .center h3{
     font-size: 17px;
     font-weight: 500;
@@ -72,12 +77,46 @@ html body{
 }
 .center .tag{
   display: flex;
+  gap: 5px;
+  margin-top: 10px;
+  border-radius: 4px;
+}
+.center .tag h4{
+  font-size: 14px;
+  background-color: #dadada;
+  color: black;
+  padding:4px 9px;
+  font-weight: 400;
+
+
 }
 .bottom{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #b1b1b1;
+  border-top: 1.5px solid #b1b1b1;
   padding-top: 15px ;
 
+}
+
+.bottom button{
+  background-color: black;
+  color: white;
+  margin-top: 10px;
+  padding: 5px 100px;
+  border: none;
+  border-radius: 5px;
+  column-width: 600;
+  /* display: flex;
+  align-items: end;
+  justify-content: space-between;*/
+} 
+
+.bottom h3{
+  font-size: 17px;
+
+}
+.bottom p{
+  font-size: 12px;
+  color: #8b8b8b;
 }
