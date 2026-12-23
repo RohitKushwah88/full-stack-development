@@ -123,8 +123,11 @@ console.log(JobDummyData);
 
 <>
     <div className="parents">
-                {JobDummyData.map(function(elem){
-                  return <Card company ={elem.companyName} date={elem.datePosted} post={elem.post} tag1= {elem.tag1}  tag2={elem.tag2} pay={elem.pay} brandlogo={elem.brandLogo}/>
+                {JobDummyData.map(function(elem,idx){
+                  return <div key={idx}>
+                    <Card company ={elem.companyName} date={elem.datePosted} post={elem.post} tag1= {elem.tag1}  tag2={elem.tag2} pay={elem.pay} brandlogo={elem.brandLogo}/>
+                
+                  </div>
                 })}
     </div>
 </>
