@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
+  
 
+//use of use State  with proper understandings
 const Counter = () => {
     const [Num, setNum] = useState(0)
 
@@ -31,5 +33,7 @@ const Counter = () => {
     </div>
   )
 }
+
+// we create three function and pass the diff value of setNUm useState and cretae button  and  onClick  code
 
 export default Counter
