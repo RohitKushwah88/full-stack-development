@@ -1,5 +1,6 @@
 import React from 'react'
 import Hooks from './Components/Hooks';
+import Counter from './Components/Counter';
 
 const App = () => {
  
@@ -54,7 +55,11 @@ const App = () => {
         // </div>
 
     <div>
-      <Hooks/>
+      {/* <Hooks/> */}
+      <hr />
+      <hr /><hr />
+
+      <Counter/>
     </div>
   )
 }

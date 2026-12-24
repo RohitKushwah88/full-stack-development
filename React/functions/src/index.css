@@ -28,3 +28,21 @@ input {
   background-color: #833939;
   
 }
+
+button{
+  padding: 10px 20px;
+  margin: 20px;
+  background-color: aquamarine;
+}
+button:hover{
+  background-color: bisque;
+}
+
+h1{
+  background-color: rgb(228, 215, 215);
+  width: fit-content;
+  padding: 10px 20px;
+  margin: 20px;
+  font-size: 100px;
+  border-radius: 5px;
+}
