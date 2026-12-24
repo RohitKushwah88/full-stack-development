@@ -6,7 +6,7 @@ import section2 from "./components/section2/Section2"
 const App = () => {
   return (
 <>
-    <div className=" h-screen w-full bg-gray-900"> 
+    <div className=" h-screen w-full "> 
       <Section1 />
       <Section2/>
       <Navbar/>
