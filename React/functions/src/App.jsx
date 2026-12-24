@@ -1,4 +1,5 @@
 import React from 'react'
+import Hooks from './Components/Hooks';
 
 const App = () => {
  
@@ -40,19 +41,21 @@ const App = () => {
 
 
 
-        <div onWheel={pagescroll}>
-          <div className='page1'>
+        // <div onWheel={pagescroll}>
+        //   <div className='page1'>
               
-          </div>
-          <div className='page2'>
+        //   </div>
+        //   <div className='page2'>
               
-          </div>
-          <div className='page3'>
+        //   </div>
+        //   <div className='page3'>
               
-          </div>
-        </div>
+        //   </div>
+        // </div>
 
-    
+    <div>
+      <Hooks/>
+    </div>
   )
 }
 
