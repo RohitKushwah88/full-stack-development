@@ -8,7 +8,7 @@ const ProductEditModal = ({ isOpen, onClose, product }) => {
   const [error, setError] = useState({});
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target; 
 
     setTempProduct((previous) => ({ ...previous, [name]: value }));
   };

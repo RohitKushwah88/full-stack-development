@@ -69,10 +69,8 @@ const AddProduct = () => {
   };
 
   return (
-    <>first</>
-  )
-}
-    <>
+
+          <>
       <div className="h-[85vh] flex justify-center items-center">
         <form
           className="rounded border shadow flex flex-col p-3 w-xl gap-4 "
@@ -162,5 +160,6 @@ const AddProduct = () => {
         </form>
       </div>
     </>
-  
+    
+          )}
 export default AddProduct;
