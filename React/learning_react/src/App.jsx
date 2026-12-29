@@ -1,36 +1,28 @@
-import { useState } from "react"
 
- useState
 const App = () => {
-         
-    const [num, setNum] = useState([10,20,30])
-    const btnClicked = ()=>
-      {
+  
+  const submithandler= (e)=>{
+    e.preventDefault()
 
-        const newNum=[...num]
-        newNum.push(99);
-
-        setNum(newNum)
-
-        // console.log(newNum);
-
-        setNum(newNum)
-        
-    }
-
-
-
-
+    console.log("form submitted");
+    
+    
+  }
   return (
-    <>
-      
-      <div>
-        <h1>{num}</h1>
-        <button onClick={btnClicked}> click</button>
-      </div>
-      
-     
-     </>
+    <>  
+     <div>
+        <form onSubmit={(e)=>{
+          submithandler(e)
+        }} > 
+          <input type="text"  placeholder="Enter your Name...."/>
+          
+          <button> Submit</button>
+
+
+        </form>
+        <br />
+     </div>
+    </>
   )
 }
 
