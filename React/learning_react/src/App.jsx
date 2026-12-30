@@ -1,6 +1,8 @@
+import { useState } from "react";
 
 const App = () => {
   
+   const [title, setTitle] = useState('')
   const submithandler= (e)=>{
     e.preventDefault()
 
@@ -14,7 +16,12 @@ const App = () => {
         <form onSubmit={(e)=>{
           submithandler(e)
         }} > 
-          <input type="text"  placeholder="Enter your Name...."/>
+          <input type="text"  placeholder="Enter your Name...."
+          value="" 
+           onChange={(e)=>{
+            console.log(e.target.value);
+            
+          }}/>
           
           <button> Submit</button>
 
