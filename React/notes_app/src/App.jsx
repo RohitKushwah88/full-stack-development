@@ -14,12 +14,20 @@ const App = () => {
       
      copyTask.push({title,details})
      setTask(copyTask)
-     console.log(copyTask);
-     
+    
+       console.log(task);
+       
      
 
     setTitle("")
     setDetails("")
+    
+  }
+  const deleteNote = (idx)=>{
+      const copyTask = [...task];
+      copyTask.splice(idx,1)
+      setTask(copyTask)
+      
     
   }
 
@@ -60,9 +68,21 @@ const App = () => {
         
         <div className=" lg:w-1/2  lg:border-l-2 bg-gray-900 p-10">
         <h1 className="text-3xl font-bold ">Recent  Notes</h1>
-         <div className="flex   flex-wrap  mt-5  h-full overflow-auto gap-5">
-           <div className=" h-52 w-40 rounded-2xl bg-white">  </div>
-           <div className=" h-52 w-40 rounded-2xl bg-white">      </div>
+         <div className="flex   flex-wrap   items-start justify-start mt-5  h-[90%] overflow-auto gap-5">
+          {task.map(function ( elem, idx){
+            return <div  key={idx} className="h-52 flex justify-between flex-col items-start relative text-black py-9 px-4 bg-cover   w-40 rounded-xl bg-[url('https://tse4.mm.bing.net/th/id/OIP.Qhj4IRMuVlrvgiBCQjvPEQHaH8?r=0&pid=Api&h=220&P=0')]"> 
+         
+           <div>
+             <h3 className="leading-tight text-xl font-bold" > {elem.title}</h3>
+             <p className="mt-2 leading-tight fonnt-medium text-gray-500  "> {elem.details}</p>
+           </div>
+           <button  onClick={()=>{
+            deleteNote(idx)
+           }} className=" w-full  bg-red-500 text-white py-3 text-xs rounded-2xl font-bold cursor-pointer">Delete Note</button>
+              </div>
+          })}
+          
+
          </div>
         </div>
       </div>
