@@ -10,6 +10,11 @@ const Header = () => {
         <div className="flex gap-5">
           <Link to={"/products"}>Products</Link>
           <Link to={"/add-product"}>Add Product</Link>
+
+
+           <div className="flex gap-3 items-center border ">
+              
+           </div>
         </div>
       </div>
     </>
