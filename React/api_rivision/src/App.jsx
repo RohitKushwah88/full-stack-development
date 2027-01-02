@@ -1,27 +1,51 @@
+import axios from "axios";
+import { useState } from "react";
+
 const App = () => {
+  const [items, setItems] = useState([]);
 
-//    async function getData(){
-//     const response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
-     
-//     console.log(response);
+  const api = async () => {
+    try {
+      const resp = await axios.get(
+        "https://www.freepublicapis.com/api/random"
+      );
+
+      console.log(resp.data);
+      setItems(resp.data);
+    } catch (error) {
+      console.log("API Error:", error);
+    }
+  };
+
+  // const [data, setData] = useState([]);  for practice broooo
+
+  // const news =  async ()=>{
+
+  //   const response = await axios.get("")
+
+  //   console.log(response.data);
+  //   setData(response.data);
     
-// }
 
-  const getData = async ()=>{
-  const  response = await fetch ("https://jsonplaceholder.typicode.com/users");
-  const datab= await response.json();
-  console.log(datab);
-  
-  
-}
+  // }
+
   return (
     <>
-     <div>
-      <button onClick={getData} className="bg-blue-600 border rounded p-5  m-7"> on click </button>
-     </div>
+      <div>
+        <button className="bg-lime-400" onClick={api}>
+          Another API
+        </button>
 
+        <div>
+          {items.map((elem, idx) => (
+            <h4 key={idx}>
+              API {elem.duration} {idx}
+            </h4>
+          ))}
+        </div>
+      </div>
     </>
-  )
-}
+  );
+};
 
-export default App
+export default App;
